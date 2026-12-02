@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090910">
+<title>SEOUL PLAY | Dramas que se quedan contigo</title>
+<style>
+:root{
+  --bg:#090910;--surface:#14141f;--surface2:#1b1b29;--line:#ffffff16;
+  --text:#f7f4fb;--muted:#aaa6b8;--pink:#f18ab8;--violet:#a78bfa;
+  --gold:#f5cf83;--radius:18px;--max:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+button,input,select{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+header{position:sticky;top:0;z-index:30;background:#090910eF;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.nav{max-width:var(--max);margin:auto;min-height:72px;padding:0 28px;display:flex;align-items:center;gap:30px}
+.brand{font-size:23px;font-weight:950;letter-spacing:-1.2px;white-space:nowrap}
+.brand b{color:var(--pink)}
+.navlinks{display:flex;gap:24px;align-items:center;margin-left:auto}
+.navlinks a{font-size:13px;color:#d7d2df;font-weight:650;transition:.2s}
+.navlinks a:hover{color:var(--pink)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.icon-btn,.menu-btn{border:1px solid var(--line);background:#ffffff0b;color:white;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:17px}
+.menu-btn{display:none}
+.container{max-width:var(--max);margin:auto;padding-left:28px;padding-right:28px}
+.hero{min-height:640px;position:relative;display:flex;align-items:end;overflow:hidden;background:#211328}
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center 25%;opacity:0;transform:scale(1);transition:opacity .9s ease,transform 4s linear}
+.hero-slide.active{opacity:1;transform:scale(1.08)}
+.hero-bg{position:absolute;inset:0;z-index:1;background:
+linear-gradient(90deg,#090910 0%,#090910df 28%,#09091055 68%,#09091044 100%),
+linear-gradient(0deg,#090910 0%,transparent 65%)}
+.hero-now{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;color:#ffd6e8;font-weight:800}
+.hero-now:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.hero-dots{position:absolute;right:28px;bottom:34px;z-index:3;display:flex;gap:8px}
+.hero-dots button{width:10px;height:10px;padding:0;border-radius:10px;border:0;background:#ffffff55;transition:.3s}
+.hero-dots button.active{width:28px;background:var(--pink)}
+@media(max-width:760px){.hero-dots{right:18px;bottom:22px}}
+.hero-content{position:relative;z-index:2;max-width:var(--max);width:100%;margin:auto;padding:100px 28px 78px}
+.kicker{color:var(--pink);font-size:11px;font-weight:850;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(43px,7vw,84px);line-height:.96;letter-spacing:-3px;max-width:720px;margin:17px 0 16px}
+.hero p{max-width:570px;color:#ddd8e5;line-height:1.75;font-size:15px}
+.hero-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#e9e4ef;font-size:12px;margin:22px 0}
+.hero-meta span{padding:6px 10px;background:#ffffff16;border:1px solid #ffffff1c;border-radius:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:9px;padding:13px 19px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-primary{background:var(--pink);color:#24101c}
+.btn-glass{background:#ffffff18;border:1px solid #ffffff36;color:white}
+.btn-dark{background:#282536;color:white;border:1px solid var(--line)}
+.section{padding-top:58px;padding-bottom:18px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+.section h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.8px;margin:0 0 7px}
+.section-sub{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
+.text-link{color:var(--pink);font-size:12px;font-weight:800}
+.trend-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.trend{position:relative;min-height:170px;border-radius:15px;overflow:hidden;background:#252032}
+.trend img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:.5s}
+.trend:hover img{transform:scale(1.06)}
+.trend:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08080feF,transparent 85%)}
+.trend-info{position:absolute;z-index:1;bottom:14px;left:15px;right:12px}
+.trend-info small{color:var(--pink);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:9px}
+.trend-info strong{display:block;margin-top:4px;font-size:17px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.searchbox{flex:1;min-width:210px;position:relative}
+.searchbox span{position:absolute;left:14px;top:11px;color:var(--muted)}
+.searchbox input{padding-left:39px;width:100%}
+input,select{background:#171722;border:1px solid #ffffff20;color:white;border-radius:10px;padding:12px 13px;outline:none}
+input:focus,select:focus{border-color:var(--pink)}
+.toolbar select{min-width:145px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.pill{border:1px solid #ffffff20;background:#171722;color:#d6d1df;border-radius:22px;padding:8px 13px;font-size:11px;font-weight:750}
+.pill.active,.pill:hover{background:#f18ab822;border-color:var(--pink);color:#ffc2dc}
+.drama-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.drama-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s;position:relative}
+.drama-card:hover{transform:translateY(-5px);border-color:#f18ab866;box-shadow:0 15px 35px #0006}
+.poster{height:260px;position:relative;background:#282235;overflow:hidden;cursor:pointer}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.drama-card:hover .poster img{transform:scale(1.055)}
+.poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#090910b8)}
+.poster-tag{position:absolute;top:10px;left:10px;z-index:2;background:#090910d9;border:1px solid #ffffff25;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:850}
+.poster-play{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:#f18ab8e8;color:#25101b;opacity:0;transition:.2s;font-size:18px}
+.drama-card:hover .poster-play{opacity:1}
+.card-info{padding:12px}
+.card-title{font-size:14px;font-weight:850;line-height:1.35;margin:0 0 6px}
+.card-meta{color:var(--muted);font-size:10px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.rating{color:var(--gold);font-size:11px;font-weight:850}
+.card-buttons{display:flex;gap:6px}
+.mini-btn{width:31px;height:31px;border:1px solid #ffffff1c;background:#ffffff0a;color:#f7d8e7;border-radius:50%;font-size:15px}
+.mini-btn.saved{background:var(--pink);color:#27101c;border-color:var(--pink)}
+.mini-btn:hover{border-color:var(--pink)}
+.mood-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+.mood{background:linear-gradient(145deg,#211b30,#151520);border:1px solid var(--line);border-radius:13px;padding:17px 10px;text-align:center;color:white;font-weight:750;font-size:12px}
+.mood span{display:block;font-size:25px;margin-bottom:8px}
+.mood:hover,.mood.active{border-color:var(--pink);background:#f18ab81a}
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feature-card{position:relative;min-height:250px;overflow:hidden;border-radius:16px;background:#211b30;border:1px solid var(--line)}
+.feature-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.feature-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090910f2,#09091050)}
+.feature-copy{position:relative;z-index:1;padding:28px;max-width:460px}
+.feature-copy h3{font-size:25px;margin:9px 0}
+.feature-copy p{color:#d2cbd9;font-size:12px;line-height:1.65}
+.feature-copy .btn{margin-top:7px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:20px}
+.panel h3{margin:0 0 7px;font-size:18px}
+.panel p{color:var(--muted);font-size:12px;line-height:1.6}
+.panel input{width:100%;margin:8px 0}
+.list-empty{border:1px dashed #ffffff2a;border-radius:14px;padding:30px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}
+.modal{display:none;position:fixed;inset:0;z-index:60;background:#05050bdc;backdrop-filter:blur(9px);padding:18px;overflow:auto;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-box{width:min(940px,100%);max-height:94vh;overflow:auto;background:#12121d;border:1px solid #ffffff25;border-radius:18px;box-shadow:0 25px 100px #000a;position:relative}
+.modal-close{position:absolute;right:13px;top:13px;z-index:5;border:1px solid #ffffff35;background:#090910d9;color:white;width:37px;height:37px;border-radius:50%;font-size:23px}
+.trailer-frame{aspect-ratio:16/9;background:#05050a;display:grid;place-items:center}
+.trailer-frame iframe,.trailer-frame video{width:100%;height:100%;border:0}
+.trailer-placeholder{padding:30px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.trailer-placeholder strong{display:block;color:white;font-size:20px;margin-bottom:8px}
+.detail-layout{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:25px}
+.detail-poster{width:100%;border-radius:12px;aspect-ratio:2/3;object-fit:cover;background:#282235}
+.detail-content h2{font-size:30px;margin:5px 0 10px}
+.detail-content p{color:#d0cbd8;line-height:1.7;font-size:13px}
+.detail-tags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.detail-tags span{font-size:10px;color:#e9dce8;border:1px solid #ffffff22;border-radius:20px;padding:6px 9px}
+.cast-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.cast{background:#ffffff08;border-radius:10px;padding:10px;font-size:11px}
+.cast b{display:block;margin-bottom:4px}
+.cast small{color:var(--pink);font-weight:700}
+.cast .bio{margin:8px 0 0;font-size:11px;line-height:1.55;color:#d0cbd8}
+.episode-list{display:grid;gap:8px;margin-top:12px}
+.episode{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:11px;background:#ffffff08;border:1px solid #ffffff12;border-radius:9px;font-size:11px}
+.episode span{color:var(--muted)}
+.review{padding:12px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.6}
+.review strong{color:#fff}.review small{color:var(--gold);margin-left:8px}
+.review-form{display:grid;grid-template-columns:1fr 120px;gap:8px;margin-top:12px}
+.review-form textarea{grid-column:1/-1;min-height:75px;resize:vertical;background:#171722;border:1px solid #ffffff20;border-radius:10px;padding:11px;color:white;font:inherit}
+.review-form button{grid-column:1/-1}
+.notice{color:var(--muted);font-size:11px;line-height:1.6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f18ab8;color:#24101b;padding:11px 16px;border-radius:25px;font-size:12px;font-weight:850;z-index:300;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:12px;font-weight:800;font-size:13px;line-height:1.3;background:linear-gradient(145deg,#3b2f8f,#211328);color:#f0abfc}
+.trend .ph{position:absolute;inset:0}
+/* ===== Pétalos morados cayendo ===== */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.petal{position:absolute;top:-60px;object-fit:cover;
+ animation:fall linear forwards,sway ease-in-out infinite alternate;
+ filter:drop-shadow(0 0 6px #c4a0ff99)}
+.petal.poster{border-radius:150% 0 150% 0;border:2px solid #f0abfc;box-shadow:0 0 12px #c084fcaa}
+@keyframes fall{to{top:110vh;transform:rotate(540deg)}}
+@keyframes sway{from{margin-left:-30px}to{margin-left:30px}}
+
+/* ===== Registro obligatorio ===== */
+.gate{display:none;position:fixed;inset:0;z-index:200;background:#05050bdd;backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px;overflow:auto}
+.gate.open{display:flex}
+.gate-box{width:min(440px,100%);padding:26px;border-radius:24px;border:1px solid #f5cf83;
+ background:linear-gradient(160deg,#3b2f8f,#6a5acd 70%,#8a7fd6);box-shadow:0 0 60px #a78bfa77}
+.gate-warn{background:#f5cf83;color:#4a2f00;font-weight:800;font-size:13px;padding:14px 16px;border-radius:14px;margin-bottom:18px}
+.gate-box .kicker{color:#f5cf83}
+.gate-box h2{margin:8px 0 16px;font-size:28px}
+.gate-box label{display:block;font-size:12px;font-weight:800;margin:12px 0 6px}
+.gate-box input{width:100%;background:#2d2a80aa;border:1px solid #ffffff55;border-radius:14px;padding:14px}
+.gate-box button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:30px;background:#f1ece4;color:#555;font-weight:800}
+.gate-note{font-size:11px;margin-top:12px;color:#fff}
+
+@media(max-width:1050px){.drama-grid{grid-template-columns:repeat(4,1fr)}.poster{height:235px}.mood-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+ .nav{padding:0 17px;min-height:64px}.menu-btn{display:grid}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;padding:18px;background:#10101a;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.show{display:flex}.nav-actions{margin-left:auto}
+ .container{padding-left:17px;padding-right:17px}.hero{min-height:590px}.hero-content{padding:90px 18px 55px}.hero h1{letter-spacing:-2px}
+ .trend-strip{grid-template-columns:repeat(2,1fr)}.trend{min-height:145px}
+ .drama-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.poster{height:200px}.card-info{padding:9px}.card-title{font-size:12px}.card-meta{font-size:9px}.card-foot{margin-top:8px}
+ .feature-row,.split{grid-template-columns:1fr}.detail-layout{grid-template-columns:120px 1fr;gap:14px;padding:17px}.detail-content h2{font-size:22px}.cast-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .hero{min-height:560px}.hero p{font-size:13px}.hero-meta{font-size:10px}.btn{padding:12px 14px;font-size:11px}
+ .drama-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:225px}
+ .toolbar select{flex:1;min-width:calc(50% - 6px)}.searchbox{flex-basis:100%}
+ .mood-grid{grid-template-columns:repeat(3,1fr)}.mood{font-size:10px;padding:13px 5px}
+ .section{padding-top:43px}.section-head{align-items:start;flex-direction:column}
+ .detail-layout{grid-template-columns:1fr}.detail-poster{width:115px}.review-form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.petal{animation-duration:20s,6s!important}}
+</style>
+</head>
+<body>
+
+<!-- Pétalos de fondo -->
+<div id="petals" aria-hidden="true"></div>
+
+<!-- Registro obligatorio (aparece a los 5 segundos) -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Crear cuenta">
+ <form class="gate-box" id="gateForm">
+  <div class="gate-warn">⚠ Para seguir explorando necesitas crear tu cuenta gratis.</div>
+  <div class="kicker">ÚNETE A LA COMUNIDAD</div>
+  <h2>Crea tu cuenta SEOUL PLAY</h2>
+  <label for="gName">Nombre</label>
+  <input id="gName" required maxlength="35" placeholder="Tu nombre" autocomplete="name">
+  <label for="gMail">Correo electrónico</label>
+  <input id="gMail" type="email" required placeholder="correo@ejemplo.com" autocomplete="email">
+  <label for="gPass">Contraseña</label>
+  <input id="gPass" type="password" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,}" title="Mínimo 8 caracteres, con letras y números" placeholder="Mínimo 8 caracteres, con letras y números" autocomplete="new-password">
+  <button type="submit">Crear cuenta y continuar</button>
+  <div class="gate-note">Demostración: los datos no se envían ni se guardan.</div>
+ </form>
+</div>
+
+<header>
+ <div class="nav">
+  <a class="brand" href="#inicio">SEOUL <b>PLAY</b><span style="color:#f18ab8">.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  <nav class="navlinks" id="navlinks">
+   <a href="#inicio">Inicio</a><a href="#tendencias">Tendencias</a><a href="#catalogo">Explorar</a><a href="#moods">Por mood</a><a href="#estrenos">Estrenos</a><a href="#mi-lista">Mi lista</a>
+  </nav>
+  <div class="nav-actions"><button class="icon-btn" id="topSearch" aria-label="Buscar">⌕</button><button class="icon-btn" id="topList" aria-label="Mi lista">♡</button></div>
+ </div>
+</header>
+
+<main>
+ <section class="hero" id="inicio">
+  <div class="hero-slides" id="heroSlides"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-dots" id="heroDots"></div>
+  <div class="hero-content">
+   <div class="kicker">✦ Tu universo de historias asiáticas</div>
+   <h1>Hay historias<br>que se quedan<br><span style="color:var(--pink)">contigo.</span></h1>
+   <p>Romances inolvidables, secretos inesperados y personajes que se sienten reales. Encuentra tu próxima obsesión en SEOUL PLAY.</p>
+   <div class="hero-now" id="heroNow">Ahora destacado: Crash Landing on You</div>
+   <div class="hero-meta" id="heroMeta"><span>★ 9.1 / 10</span><span>Romance</span><span>Drama · 2019</span><span>16 episodios</span></div>
+   <div class="actions"><button class="btn btn-primary" id="heroTrailer" onclick="openTrailer(1)">▶ Ver adelanto</button><button class="btn btn-glass" id="heroInfo" onclick="openDetails(1)">ⓘ Más información</button></div>
+  </div>
+ </section>
+
+ <section class="container section" id="tendencias">
+  <div class="section-head"><div><div class="kicker">Lo que todos comentan</div><h2>Tendencias ahora</h2><p class="section-sub">Historias que están dando de qué hablar.</p></div><a class="text-link" href="#catalogo">Ver catálogo →</a></div>
+  <div class="trend-strip" id="trendStrip"></div>
+ </section>
+
+ <section class="container section" id="catalogo">
+  <div class="section-head"><div><div class="kicker">Encuentra tu siguiente historia</div><h2>Explora dramas</h2><p class="section-sub">Busca por título, género, año o país.</p></div></div>
+  <div class="toolbar">
+   <div class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar dramas, actores o personajes..."></div>
+   <select id="genreFilter"><option value="">Todos los géneros</option><option>Romance</option><option>Comedia</option><option>Acción</option><option>Fantasía</option><option>Suspenso</option><option>Drama</option><option>Escolar</option></select>
+   <select id="countryFilter"><option value="">Todos los países</option><option value="Corea del Sur">Corea del Sur</option><option value="China">China</option></select>
+   <select id="yearFilter"><option value="">Todos los años</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2019</option><option>2016</option><option>2013</option></select>
+   <select id="sortFilter"><option value="popular">Más populares</option><option value="rating">Mejor puntuados</option><option value="new">Más recientes</option><option value="az">A - Z</option></select>
+  </div>
+  <div class="pills" id="genrePills"><button class="pill active" data-genre="">Todos</button><button class="pill" data-genre="Romance">Romance</button><button class="pill" data-genre="Comedia">Comedia</button><button class="pill" data-genre="Fantasía">Fantasía</button><button class="pill" data-genre="Acción">Acción</button><button class="pill" data-genre="Suspenso">Suspenso</button><button class="pill" data-genre="Drama">Drama</button></div>
+  <div class="drama-grid" id="catalogGrid"></div>
+ </section>
+
+ <section class="container section" id="moods">
+  <div class="section-head"><div><div class="kicker">¿Qué te apetece hoy?</div><h2>Elige tu mood</h2><p class="section-sub">Te recomendamos historias según lo que tengas ganas de ver.</p></div></div>
+  <div class="mood-grid">
+   <button class="mood" data-mood="Romance"><span>💗</span>Mariposas</button><button class="mood" data-mood="Comedia"><span>😂</span>Reír sin parar</button><button class="mood" data-mood="Suspenso"><span>🕵️</span>Un misterio</button><button class="mood" data-mood="Fantasía"><span>✨</span>Otro mundo</button><button class="mood" data-mood="Drama"><span>🎭</span>Sentirlo todo</button><button class="mood" data-mood="Acción"><span>⚡</span>Adrenalina</button>
+  </div>
+  <div style="margin-top:18px" id="moodResults" class="drama-grid"></div>
+ </section>
+
+ <section class="container section" id="estrenos">
+  <div class="section-head"><div><div class="kicker">En tu radar</div><h2>Destacados y para descubrir</h2><p class="section-sub">Una selección para empezar una nueva maratón.</p></div></div>
+  <div class="feature-row">
+   <article class="feature-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCyWLQ5IP51gSbDvZW5VRJELcew-7k1YiLQvyH80J7kQ&s=10" alt="Crash Landing on You"><div class="feature-copy"><div class="kicker">Favorito de la comunidad</div><h3>Aterrizaje de emergencia</h3><p>Un encuentro inesperado cambia la vida de una heredera surcoreana y un oficial norcoreano.</p><button class="btn btn-primary" onclick="openDetails(1)">Descubrir drama</button></div></article>
+   <article class="feature-card"><img src="https://image.tmdb.org/t/p/w780/qSaBhDJYqCscLHg0WYnX5iCaBT2.jpg" alt="Goblin"><div class="feature-copy"><div class="kicker">Un mundo fantástico</div><h3>Goblin</h3><p>Una historia sobre el destino, los recuerdos y un ser inmortal que busca terminar su larga espera.</p><button class="btn btn-primary" onclick="openDetails(2)">Descubrir drama</button></div></article>
+  </div>
+ </section>
+
+ <section class="container section" id="mi-lista">
+  <div class="section-head"><div><div class="kicker">Tu colección personal</div><h2>♡ Mi lista</h2><p class="section-sub">Guarda aquí los dramas que quieres ver o volver a disfrutar.</p></div></div>
+  <div class="drama-grid" id="favoritesGrid"><div class="list-empty">Todavía no guardaste dramas. Pulsa el corazón de una tarjeta para añadirla.</div></div>
+ </section>
+
+ <section class="container section">
+  <div class="split">
+   <div class="panel"><div class="kicker">Para ti</div><h3>Tu próxima recomendación</h3><p>Cuéntanos qué género te gusta y SEOUL PLAY filtrará historias para ti.</p><select id="prefGenre" style="width:100%"><option value="Romance">Me gusta el romance</option><option value="Comedia">Quiero comedia</option><option value="Acción">Prefiero acción</option><option value="Fantasía">Me encanta la fantasía</option><option value="Suspenso">Busco suspenso</option><option value="Drama">Quiero drama</option></select><button class="btn btn-primary" style="margin-top:10px" id="recommendBtn">Recomiéndame algo</button><p id="recommendMessage" aria-live="polite"></p></div>
+   <div class="panel"><div class="kicker">Tu espacio</div><h3>Tu actividad</h3><p id="statsText">Tus favoritos y reseñas aparecerán aquí.</p><button class="btn btn-dark" onclick="document.getElementById('mi-lista').scrollIntoView()">Ver mi lista</button></div>
+  </div>
+ </section>
+</main>
+<footer>SEOUL PLAY · Historias que se quedan contigo.<br>Proyecto demostrativo. Los datos, puntuaciones y disponibilidad son referenciales.<br>Los adelantos se reproducen desde enlaces de video configurados por el administrador.</footer>
+
+<!-- Modal de adelanto -->
+<div class="modal" id="trailerModal" role="dialog" aria-modal="true" aria-label="Reproductor de adelanto">
+ <div class="modal-box"><button class="modal-close" onclick="closeModal('trailerModal')" aria-label="Cerrar">×</button><div class="trailer-frame" id="trailerFrame"></div><div style="padding:18px 22px"><div class="kicker">SEOUL PLAY · ADELANTO</div><h2 id="trailerTitle" style="margin:7px 0;font-size:23px"></h2><p id="trailerDesc" class="section-sub"></p></div></div>
+</div>
+
+<!-- Modal de detalles -->
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Detalles del drama">
+ <div class="modal-box"><button class="modal-close" onclick="closeModal('detailModal')" aria-label="Cerrar">×</button><div class="detail-layout">
+  <div><img id="detailPoster" class="detail-poster" alt="Póster del drama"></div>
+  <div class="detail-content"><div class="kicker">SEOUL PLAY · FICHA DEL DRAMA</div><h2 id="detailTitle"></h2><div class="detail-tags" id="detailTags"></div><p id="detailDesc"></p><p id="detailRating" class="rating"></p><div class="actions"><button class="btn btn-primary" id="detailTrailer">▶ Ver adelanto</button><button class="btn btn-dark" id="detailFavorite">♡ Añadir a mi lista</button></div><h3 style="font-size:16px;margin:24px 0 8px">Personajes y biografías</h3><div class="cast-grid" id="castGrid"></div><h3 style="font-size:16px;margin:20px 0 8px">Episodios</h3><div class="episode-list" id="episodeList"></div><h3 style="font-size:16px;margin:22px 0 8px">Opiniones de la comunidad</h3><div id="reviewList"></div><form id="reviewForm" class="review-form"><input id="reviewName" maxlength="35" required placeholder="Tu nombre"><select id="reviewStars"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select><textarea id="reviewText" maxlength="300" required placeholder="¿Qué te pareció este drama?"></textarea><button class="btn btn-primary" type="submit">Publicar opinión</button></form><p class="notice">Las reseñas se guardan únicamente en este navegador.</p></div>
+ </div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+  CONFIGURAR ADELANTOS:
+  En trailer puedes pegar un enlace de YouTube (youtu.be o youtube.com/watch?v=...)
+  o una ruta a un archivo MP4. El reproductor emergente reconocerá ambos formatos.
+  Los enlaces de tráiler no se inventan: completa trailer con el enlace oficial que elijas.
+*/
+const dramas=[
+ {id:1,title:"Crash Landing on You", trailerAlt:"https://youtu.be/eJUdJoySLII?si=FFzC5qf83HQXOAna", es:"Aterrizaje de emergencia",genre:["Romance","Drama","Comedia"],year:2019,country:"Corea del Sur",rating:9.1,episodes:16,minutes:80,tag:"Favorito",poster:"https://image.tmdb.org/t/p/w500/8WUVHemHFH2ZIP6NWkwlHWsyrEL.jpg",backdrop:"https://image.tmdb.org/t/p/w780/8WUVHemHFH2ZIP6NWkwlHWsyrEL.jpg",desc:"Una heredera surcoreana aterriza accidentalmente en Corea del Norte durante un vuelo en parapente. Allí conoce a un oficial que decide ayudarla a esconderse y encontrar el camino de regreso.",cast:[["Hyun Bin","Ri Jeong-hyeok"],["Son Ye-jin","Yoon Se-ri"],["Seo Ji-hye","Seo Dan"],["Kim Jung-hyun","Gu Seung-jun"]],trailer:"Aterrizaje de emergencia en tu corazón AUDIO LATINO.mp4",popular:100},
+ {id:2,title:"Goblin",es:"Guardian: The Lonely and Great God",genre:["Fantasía","Romance","Drama"],year:2016,country:"Corea del Sur",rating:8.9,episodes:16,minutes:75,tag:"Clásico",poster:"https://image.tmdb.org/t/p/w500/qSaBhDJYqCscLHg0WYnX5iCaBT2.jpg",desc:"Un guerrero inmortal vive durante siglos esperando a la persona que puede poner fin a su maldición. Su destino cambia cuando conoce a una joven que puede ver fantasmas.",cast:[["Gong Yoo","Kim Shin"],["Kim Go-eun","Ji Eun-tak"],["Lee Dong-wook","Grim Reaper"],["Yoo In-na","Sunny"]],trailer:"",popular:98},
+ {id:3,title:"Squid Game",es:"El juego del calamar",genre:["Suspenso","Drama"],year:2021,country:"Corea del Sur",rating:8.0,episodes:9,minutes:60,tag:"Tendencia",poster:"https://image.tmdb.org/t/p/w500/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg",desc:"Un grupo de personas acepta participar en una misteriosa competencia con juegos infantiles y un premio extraordinario. La tensión y los secretos aumentan en cada ronda.",cast:[["Lee Jung-jae","Seong Gi-hun"],["Park Hae-soo","Cho Sang-woo"],["Jung Ho-yeon","Kang Sae-byeok"],["Wi Ha-jun","Hwang Jun-ho"]],trailer:"videoplayback.mp4",popular:97},
+ {id:4,title:"Vincenzo",es:"Vincenzo",genre:["Acción","Comedia","Drama"],year:2021,country:"Corea del Sur",rating:8.8,episodes:20,minutes:80,tag:"Popular",poster:"https://image.tmdb.org/t/p/w500/fT7C1pt8eosHqATOGb8MnWQ5zHG.jpg",desc:"Un consigliere de la mafia italiana regresa a Corea y termina enfrentándose a una corporación poderosa. Inteligencia, humor y justicia se mezclan en esta historia.",cast:[["Song Joong-ki","Vincenzo Cassano"],["Jeon Yeo-been","Hong Cha-young"],["Ok Taec-yeon","Jang Jun-woo"],["Kwak Dong-yeon","Jang Han-seo"]],trailer:"",popular:94},
+ {id:5,title:"Extraordinary Attorney Woo",es:"Woo, una abogada extraordinaria",genre:["Drama","Romance"],year:2022,country:"Corea del Sur",rating:9.0,episodes:16,minutes:70,tag:"Recomendado",poster:"https://image.tmdb.org/t/p/w500/zuNOQb7W0S6r0QJ9V7p7wQf6jQh.jpg",desc:"Woo Young-woo es una joven abogada brillante que observa el mundo desde una perspectiva única. En cada caso demuestra su talento mientras construye amistades y encuentra su lugar.",cast:[["Park Eun-bin","Woo Young-woo"],["Kang Tae-oh","Lee Jun-ho"],["Kang Ki-young","Jung Myung-seok"],["Ha Yoon-kyung","Choi Su-yeon"]],trailer:"",popular:91},
+ {id:6,title:"Business Proposal",es:"Propuesta laboral",genre:["Romance","Comedia"],year:2022,country:"Corea del Sur",rating:8.7,episodes:12,minutes:65,tag:"Para reír",poster:"https://image.tmdb.org/t/p/w500/iLh7L8ZuvgdxFaM9sImyv2iKYLe.jpg",desc:"Una joven acepta asistir a una cita a ciegas en lugar de su amiga, sin imaginar que el hombre que conocerá es el director de su empresa.",cast:[["Ahn Hyo-seop","Kang Tae-moo"],["Kim Se-jeong","Shin Ha-ri"],["Kim Min-kyu","Cha Sung-hoon"],["Seol In-ah","Jin Young-seo"]],trailer:"",popular:90},
+ {id:7,title:"Hotel del Luna",es:"Hotel del Luna",genre:["Fantasía","Romance","Drama"],year:2019,country:"Corea del Sur",rating:8.9,episodes:16,minutes:80,tag:"Fantástico",poster:"https://image.tmdb.org/t/p/w500/mR4FmXmhQzTJVKcQ9RNPQjH0Cl3.jpg",desc:"Un hotel misterioso abre sus puertas por la noche para recibir huéspedes muy especiales. Su enigmática dueña guarda una historia que atraviesa los siglos.",cast:[["IU","Jang Man-wol"],["Yeo Jin-goo","Gu Chan-sung"],["Shin Jung-geun","Kim"],["Bae Hae-sun","Choi Seo-hee"]],trailer:"",popular:88},
+ {id:8,title:"Hidden Love",es:"Amor oculto",genre:["Romance","Drama"],year:2023,country:"China",rating:8.5,episodes:25,minutes:45,tag:"C-drama",poster:"https://image.tmdb.org/t/p/w500/k8EpfjJ7SijI7QgPOIy4pIJJx8x.jpg",desc:"Un cariño silencioso nacido en la juventud evoluciona con el paso de los años. Una historia cálida sobre crecer, descubrir sentimientos y acompañarse.",cast:[["Zhao Lusi","Sang Zhi"],["Chen Zheyuan","Duan Jiaxu"],["Victor Ma","Sang Yan"],["Zeng Li","Li Ping"]],trailer:"",popular:87},
+ {id:9,title:"My Love from the Star",es:"Mi amor de las estrellas",genre:["Romance","Fantasía","Comedia"],year:2013,country:"Corea del Sur",rating:8.6,episodes:21,minutes:65,tag:"Clásico",poster:"https://images.justwatch.com/poster/307718971/s718/chelovek-so-zvezdy.jpg",desc:"Un visitante de otro planeta lleva años viviendo en la Tierra. Cuando conoce a una actriz famosa, su tranquila rutina comienza a cambiar.",cast:[["Kim Soo-hyun","Do Min-joon"],["Jun Ji-hyun","Cheon Song-yi"],["Park Hae-jin","Lee Hee-kyung"],["Yoo In-na","Yoo Se-mi"]],trailer:"",popular:84},
+ {id:10,title:"Meet Yourself",es:"Meet Yourself",genre:["Drama","Romance"],year:2023,country:"China",rating:8.3,episodes:40,minutes:45,tag:"C-drama",poster:"https://media.senscritique.com/media/000023256006/0/meet_yourself.jpg",desc:"Después de una etapa difícil, una mujer viaja a un pueblo tranquilo donde conoce personas que le enseñan a mirar la vida de otra manera.",cast:[["Liu Yifei","Xu Hongdou"],["Li Xian","Xie Zhiyao"],["Hu Bingqing","Lin Na"],["Niu Junfeng","Hu Youyu"]],trailer:"",popular:80},
+ {id:11,title:"Lovely Runner",es:"Lovely Runner",genre:["Romance","Fantasía","Comedia"],year:2024,country:"Corea del Sur",rating:9.0,episodes:16,minutes:70,tag:"Tendencia",poster:"https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg",desc:"Una admiradora recibe una oportunidad inesperada de cambiar acontecimientos del pasado y proteger a alguien que significa mucho para ella.",cast:[["Byeon Woo-seok","Ryu Sun-jae"],["Kim Hye-yoon","Im Sol"],["Song Geon-hee","Kim Tae-sung"],["Lee Seung-hyub","Baek In-hyuk"]],trailer:"",popular:96},
+ {id:12,title:"Queen of Tears",es:"La reina de las lágrimas",genre:["Romance","Drama","Comedia"],year:2024,country:"Corea del Sur",rating:8.8,episodes:16,minutes:75,tag:"Tendencia",poster:"https://image.tmdb.org/t/p/w500/1V5Z2WQ4w3r6v1v8xQ6w6jYxQ6f.jpg",desc:"Una pareja que atraviesa una etapa complicada descubre que todavía hay motivos para luchar por su relación y volver a encontrarse.",cast:[["Kim Soo-hyun","Baek Hyun-woo"],["Kim Ji-won","Hong Hae-in"],["Park Sung-hoon","Yoon Eun-sung"],["Kwak Dong-yeon","Hong Soo-cheol"]],trailer:"",popular:95}
+];
+const bios={"1": {"Ri Jeong-hyeok": "Capitán de élite del ejército norcoreano, serio, disciplinado y muy protector. Estudió piano en Suiza y guarda una sensibilidad que casi nadie conoce.", "Yoon Se-ri": "Heredera y empresaria surcoreana al frente de su propia marca de moda. Brillante, orgullosa y de carácter fuerte, aprende a pedir ayuda en el lugar menos esperado.", "Seo Dan": "Mujer elegante de una familia influyente de Pyongyang. Ambiciosa y de gran presencia, su vida está ligada a la del capitán.", "Gu Seung-jun": "Estafador surcoreano carismático y calculador. Su pasado se cruza con el de Se-ri y complica la historia."}, "2": {"Kim Shin": "Antiguo general de Goryeo convertido en inmortal. Orgulloso y solitario, lleva siglos esperando a quien pueda poner fin a su larga vida.", "Ji Eun-tak": "Joven alegre y resistente que puede ver fantasmas. Pese a las dificultades, conserva un optimismo contagioso.", "Grim Reaper": "Ángel de la muerte que guía a las almas y no recuerda su vida pasada. Elegante, reservado y de humor seco.", "Sunny": "Joven independiente y llena de energía, cuyo camino se cruza con el del Grim Reaper."}, "3": {"Seong Gi-hun": "Hombre de buen corazón, agobiado por las deudas y con problemas para mantener a su familia. La desesperación lo lleva a aceptar una invitación misteriosa.", "Cho Sang-woo": "Amigo de infancia de Gi-hun, muy inteligente y con una carrera brillante, pero con graves problemas de dinero.", "Kang Sae-byeok": "Joven desertora norcoreana, hábil y reservada, que busca dinero para reunir a su familia.", "Hwang Jun-ho": "Policía decidido que se infiltra en el juego para encontrar a su hermano desaparecido."}, "4": {"Vincenzo Cassano": "Consigliere de la mafia italiana de origen coreano. Elegante, astuto y de gran sangre fría, regresa a Corea con un asunto pendiente.", "Hong Cha-young": "Abogada talentosa, valiente y de métodos poco convencionales. Habla sin filtros y no se rinde ante nadie.", "Jang Jun-woo": "Poderoso directivo del grupo Babel, frío y ambicioso, acostumbrado a conseguir lo que quiere.", "Jang Han-seo": "Miembro de la familia que dirige el grupo Babel, de personalidad impredecible."}, "5": {"Woo Young-woo": "Abogada novata con autismo y una memoria extraordinaria. Ama las ballenas y su forma única de ver el mundo la ayuda a resolver casos difíciles.", "Lee Jun-ho": "Compañero de trabajo amable y optimista, que se convierte en un apoyo importante para Young-woo.", "Jung Myung-seok": "Abogado veterano y mentor de Young-woo, exigente pero justo.", "Choi Su-yeon": "Mejor amiga de Young-woo desde la universidad. Directa, leal y siempre a su lado."}, "6": {"Kang Tae-moo": "Joven director ejecutivo de una empresa de alimentos. Serio, reservado y acostumbrado a que todo salga como planea.", "Shin Ha-ri": "Empleada trabajadora y simpática que acepta ir a una cita a ciegas en lugar de su amiga.", "Cha Sung-hoon": "Compañero de trabajo amable y leal, cercano a Ha-ri.", "Jin Young-seo": "Amiga de Ha-ri, elegante y orgullosa, cuya cita original da pie a toda la historia."}, "7": {"Jang Man-wol": "Dueña del Hotel del Luna, misteriosa y exigente. Lleva siglos atada al hotel recibiendo a huéspedes muy especiales.", "Gu Chan-sung": "Joven gerente disciplinado y perfeccionista, que llega al hotel y descubre un mundo que no esperaba.", "Kim": "Mano derecha de la dueña del hotel. Leal, gruñón y siempre atento a todo.", "Choi Seo-hee": "Parte del personal del hotel, de carácter fuerte y muy fiel a su dueña."}, "8": {"Sang Zhi": "Joven tímida y soñadora que guarda en silencio un amor de juventud. Su historia es la de crecer y descubrir lo que siente.", "Duan Jiaxu": "Joven brillante, reservado y de gran talento, amigo cercano del hermano de Sang Zhi.", "Sang Yan": "Hermano de Sang Zhi, protector y muy unido a sus amigos.", "Li Ping": "Personaje del entorno de Sang Zhi que acompaña su crecimiento."}, "9": {"Do Min-joon": "Visitante de otro planeta que lleva siglos en la Tierra. Vive como profesor universitario, con una rutina solitaria y poderes que oculta.", "Cheon Song-yi": "Actriz famosa, vanidosa pero sincera, acostumbrada a vivir bajo la mirada del público.", "Lee Hee-kyung": "Joven amable y de buena posición que está muy cerca de Song-yi.", "Yoo Se-mi": "Actriz del mundo del espectáculo, rival de Song-yi."}, "10": {"Xu Hongdou": "Mujer que, tras una etapa difícil, viaja a un pueblo tranquilo para empezar de nuevo y aprender a mirar la vida de otra manera.", "Xie Zhiyao": "Hombre amable y reservado que se cruza en el camino de Hongdou.", "Lin Na": "Personaje del pueblo que forma parte del nuevo entorno de Hongdou.", "Hu Youyu": "Personaje del pueblo que forma parte del nuevo entorno de Hongdou."}, "11": {"Ryu Sun-jae": "Cantante famoso y antiguo nadador, con una vida marcada por la presión y la soledad. Para Sol es mucho más que un ídolo.", "Im Sol": "Admiradora devota de Sun-jae, alegre y decidida, que recibe la oportunidad de cambiar el pasado.", "Kim Tae-sung": "Personaje cercano a Sun-jae y Sol, ligado a los hechos que ella intenta cambiar.", "Baek In-hyuk": "Amigo cercano de Sun-jae en el mundo del espectáculo."}, "12": {"Baek Hyun-woo": "Abogado y director legal del grupo familiar de su esposa. De origen humilde y de campo, es leal y paciente.", "Hong Hae-in": "Heredera y directora de los grandes almacenes Queen's. Fría y exigente por fuera, esconde mucha vulnerabilidad.", "Yoon Eun-sung": "Hombre del mundo de las inversiones, ambicioso y de modales impecables.", "Hong Soo-cheol": "Hermano menor de Hae-in, dividido entre las expectativas de su familia y su propio camino."}};
+const $=id=>document.getElementById(id);
+/* Rutas locales: respeta espacios y acentos en los nombres de archivo */
+const fileSrc=u=>{u=(u||"").trim();return /%[0-9A-Fa-f]{2}/.test(u)?u:encodeURI(u)};
+function posterFail(img){const ph=document.createElement("div");ph.className="ph";ph.textContent=(img.alt||"").replace("Póster de ","");img.replaceWith(ph)}
+function trailerFail(frame,d,url){
+ const alt=toYouTubeEmbed(d.trailerAlt||"");
+ if(alt){frame.innerHTML="";const f=document.createElement("iframe");f.src=alt;f.title="Adelanto de "+d.title;f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;frame.appendChild(f);return}
+ frame.innerHTML=`<div class="trailer-placeholder"><strong>No se pudo cargar el video</strong>Archivo buscado: <b>${escapeHTML(url)}</b><br>Debe estar en la misma carpeta que seoul-play.html, con el nombre exacto, y ser un MP4 (H.264).</div>`;
+}
+const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let favorites=safeRead("seoulplay-favorites",[]);
+let reviews=safeRead("seoulplay-reviews",{});
+let currentDrama=null;
+function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function card(d){const saved=favorites.includes(d.id);return `<article class="drama-card">
+ <div class="poster" onclick="openDetails(${d.id})"><img src="${fileSrc(d.poster)}" alt="Póster de ${escapeHTML(d.title)}" loading="lazy" onerror="posterFail(this)"><span class="poster-tag">${escapeHTML(d.tag)}</span><button class="poster-play" aria-label="Ver detalles">▶</button></div>
+ <div class="card-info"><h3 class="card-title">${escapeHTML(d.title)}</h3><div class="card-meta">${d.year} · ${d.country==="China"?"C-drama":"K-drama"} · ${d.genre[0]}</div><div class="card-foot"><span class="rating">★ ${d.rating.toFixed(1)}</span><div class="card-buttons"><button class="mini-btn ${saved?"saved":""}" onclick="toggleFavorite(${d.id})" title="Guardar en mi lista">${saved?"♥":"♡"}</button><button class="mini-btn" onclick="openTrailer(${d.id})" title="Ver adelanto">▶</button></div></div></div></article>`}
+function renderGrid(target,list,empty){$(target).innerHTML=list.length?list.map(card).join(""):`<div class="list-empty">${empty}</div>`}
+function renderCatalog(){
+ const q=$("searchInput").value.trim().toLowerCase(),g=$("genreFilter").value,c=$("countryFilter").value,y=$("yearFilter").value,s=$("sortFilter").value;
+ let list=dramas.filter(d=>(!q||[d.title,d.es,d.country,...d.genre,...d.cast.flat()].join(" ").toLowerCase().includes(q))&&(!g||d.genre.includes(g))&&(!c||d.country===c)&&(!y||String(d.year)===y));
+ if(s==="rating")list.sort((a,b)=>b.rating-a.rating);else if(s==="new")list.sort((a,b)=>b.year-a.year);else if(s==="az")list.sort((a,b)=>a.title.localeCompare(b.title));else list.sort((a,b)=>b.popular-a.popular);
+ renderGrid("catalogGrid",list,"No encontramos dramas con esos filtros. Prueba otra búsqueda.");
+}
+function renderFavorites(){renderGrid("favoritesGrid",dramas.filter(d=>favorites.includes(d.id)),"Todavía no guardaste dramas. Pulsa el corazón ♡ de una tarjeta para añadirla.");updateStats()}
+function updateStats(){const count=Object.values(reviews).reduce((n,a)=>n+a.length,0);$("statsText").textContent=`Tienes ${favorites.length} drama(s) guardado(s) y has publicado ${count} opinión(es) en este navegador.`}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("seoulplay-favorites",JSON.stringify(favorites))}catch{}renderCatalog();renderFavorites();if(currentDrama?.id===id)$("detailFavorite").textContent=favorites.includes(id)?"♥ En mi lista":"♡ Añadir a mi lista";toast(favorites.includes(id)?"Añadido a Mi lista":"Eliminado de Mi lista")}
+function openTrailer(id){
+ const d=dramas.find(x=>x.id===id);if(!d)return;
+ $("trailerTitle").textContent=d.title;$("trailerDesc").textContent=d.desc;
+ const frame=$("trailerFrame");frame.innerHTML="";
+ const url=(d.trailer||"").trim();
+ if(url){
+  const yt=toYouTubeEmbed(url);
+  if(yt){const iframe=document.createElement("iframe");iframe.src=yt;iframe.title="Adelanto de "+d.title;iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.allowFullscreen=true;frame.appendChild(iframe)}
+  else if(/\.mp4($|\?)/i.test(url)){const video=document.createElement("video");video.src=fileSrc(url);video.controls=true;video.autoplay=true;video.playsInline=true;video.onerror=()=>trailerFail(frame,d,url);frame.appendChild(video)}
+  else frame.innerHTML=`<div class="trailer-placeholder"><strong>Enlace no compatible</strong>Configura un enlace de YouTube o un archivo MP4 en el campo trailer de este drama.</div>`;
+ }else frame.innerHTML=`<div class="trailer-placeholder"><strong>Adelanto todavía no configurado</strong>El reproductor está listo. Para mostrar el video, añade el enlace oficial de YouTube o la ruta de un MP4 en <b>trailer</b> dentro de los datos de este drama.<br><br>Así evitamos mostrar un video equivocado o inventar un tráiler.</div>`;
+ $("trailerModal").classList.add("open");document.body.style.overflow="hidden";
+}
+function toYouTubeEmbed(url){try{const u=new URL(url);let id="";if(u.hostname.includes("youtu.be"))id=u.pathname.slice(1);else if(u.hostname.includes("youtube.com")){if(u.pathname.startsWith("/embed/"))id=u.pathname.split("/")[2];else id=u.searchParams.get("v")||""}return id?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`:""}catch{return ""}}
+function openDetails(id){
+ currentDrama=dramas.find(x=>x.id===id);const d=currentDrama;if(!d)return;
+ $("detailPoster").style.opacity=1;$("detailPoster").onerror=function(){this.style.opacity=.2};$("detailPoster").src=fileSrc(d.poster);$("detailPoster").alt="Póster de "+d.title;$("detailTitle").textContent=d.title;
+ $("detailTags").innerHTML=[d.year,d.country,...d.genre,`${d.episodes} episodios`].map(x=>`<span>${escapeHTML(x)}</span>`).join("");
+ $("detailDesc").textContent=d.desc;$("detailRating").textContent=`★ ${d.rating.toFixed(1)} / 10 · Puntuación de ejemplo`;
+ $("detailTrailer").onclick=()=>openTrailer(id);$("detailFavorite").textContent=favorites.includes(id)?"♥ En mi lista":"♡ Añadir a mi lista";$("detailFavorite").onclick=()=>toggleFavorite(id);
+ $("castGrid").innerHTML=d.cast.map(x=>{const bio=(bios[d.id]||{})[x[1]]||"";return `<div class="cast"><b>${escapeHTML(x[1])}</b><small>Interpretado por ${escapeHTML(x[0])}</small>${bio?`<p class="bio">${escapeHTML(bio)}</p>`:""}</div>`}).join("");
+ $("episodeList").innerHTML=Array.from({length:Math.min(d.episodes,8)},(_,i)=>`<div class="episode"><div><b>Episodio ${i+1}</b><br><span>${i===0?"El comienzo":i===1?"Nuevos encuentros":i===2?"Una decisión importante":"Continúa la historia"}</span></div><span>~${d.minutes} min</span></div>`).join("")+(d.episodes>8?`<p class="notice">Se muestran los primeros 8 de ${d.episodes} episodios. Los títulos específicos deben completarse con la guía oficial de episodios.</p>`:"");
+ renderReviews();$("reviewName").value="";$("reviewText").value="";$("detailModal").classList.add("open");document.body.style.overflow="hidden";
+}
+function renderReviews(){const list=reviews[currentDrama.id]||[];$("reviewList").innerHTML=list.length?list.map(r=>`<div class="review"><strong>${escapeHTML(r.name)}</strong><small>${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</small><br>${escapeHTML(r.text)}</div>`).join(""):`<p class="notice">Todavía no hay opiniones. ¡Sé la primera persona en comentar!</p>`}
+function closeModal(id){$(id).classList.remove("open");if(!$("trailerModal").classList.contains("open")&&!$("detailModal").classList.contains("open"))document.body.style.overflow=""}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("trailerModal");closeModal("detailModal")}});
+$("reviewForm").addEventListener("submit",e=>{e.preventDefault();if(!currentDrama)return;const entry={name:$("reviewName").value.trim(),stars:+$("reviewStars").value,text:$("reviewText").value.trim()};if(!entry.name||!entry.text)return;(reviews[currentDrama.id]=reviews[currentDrama.id]||[]).push(entry);try{localStorage.setItem("seoulplay-reviews",JSON.stringify(reviews))}catch{}$("reviewText").value="";renderReviews();updateStats();toast("¡Tu opinión fue publicada!")});
+function renderTrends(){const ids=[11,12,3,6];$("trendStrip").innerHTML=ids.map((id,i)=>{const d=dramas.find(x=>x.id===id);return `<article class="trend" onclick="openDetails(${id})"><img src="${fileSrc(d.poster)}" alt="Póster de ${escapeHTML(d.title)}" loading="lazy" onerror="posterFail(this)"><div class="trend-info"><small>#${i+1} · ${escapeHTML(d.tag)}</small><strong>${escapeHTML(d.title)}</strong></div></article>`}).join("")}
+$("searchInput").addEventListener("input",renderCatalog);["genreFilter","countryFilter","yearFilter","sortFilter"].forEach(id=>$(id).addEventListener("change",renderCatalog));
+$("genrePills").addEventListener("click",e=>{const b=e.target.closest("[data-genre]");if(!b)return;$("genreFilter").value=b.dataset.genre;document.querySelectorAll(".pill").forEach(p=>p.classList.toggle("active",p===b));renderCatalog()});
+document.querySelectorAll(".mood").forEach(b=>b.addEventListener("click",()=>{const g=b.dataset.mood;$("genreFilter").value=g;$("searchInput").value="";document.querySelectorAll(".mood").forEach(x=>x.classList.toggle("active",x===b));renderCatalog();$("catalogo").scrollIntoView({behavior:"smooth"})}));
+$("recommendBtn").onclick=()=>{const g=$("prefGenre").value;const list=dramas.filter(d=>d.genre.includes(g)).sort((a,b)=>b.rating-a.rating).slice(0,3);$("moodResults").innerHTML=list.map(card).join("");$("recommendMessage").textContent=`Seleccionamos ${list.length} dramas de ${g} para ti.`;$("moods").scrollIntoView({behavior:"smooth"})};
+$("topSearch").onclick=()=>{$("catalogo").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("searchInput").focus(),450)};
+$("topList").onclick=()=>$("mi-lista").scrollIntoView({behavior:"smooth"});
+$("menuBtn").onclick=()=>$("navlinks").classList.toggle("show");
+document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("show")));
+renderTrends();renderCatalog();renderFavorites();
+
+/* ===== Imágenes rotatorias en el hero ===== */
+(function(){
+ const ids=[1,11,2,12,4,7];
+ const list=ids.map(id=>dramas.find(d=>d.id===id)).filter(Boolean);
+ const box=$("heroSlides"),dots=$("heroDots");
+ let cur=0,timer;
+ list.forEach((d,i)=>{
+  const big=(d.backdrop||d.poster).replace("/w500/","/w780/");
+  const sl=document.createElement("div");sl.className="hero-slide";
+  sl.style.backgroundImage=`url("${fileSrc(big)}")`;box.appendChild(sl);const probe=new Image();probe.onerror=()=>{sl.style.backgroundImage="linear-gradient(135deg,#3b2f8f,#211328)"};probe.src=fileSrc(big);
+  const b=document.createElement("button");b.setAttribute("aria-label","Ver "+d.title);
+  b.onclick=()=>{go(i);restart()};dots.appendChild(b);
+ });
+ function go(i){
+  cur=i;const d=list[i];
+  [...box.children].forEach((el,k)=>el.classList.toggle("active",k===i));
+  [...dots.children].forEach((el,k)=>el.classList.toggle("active",k===i));
+  $("heroNow").textContent="Ahora destacado: "+d.title;
+  $("heroMeta").innerHTML=`<span>★ ${d.rating.toFixed(1)} / 10</span><span>${escapeHTML(d.genre[0])}</span><span>Drama · ${d.year}</span><span>${d.episodes} episodios</span>`;
+  $("heroTrailer").onclick=()=>openTrailer(d.id);
+  $("heroInfo").onclick=()=>openDetails(d.id);
+ }
+ function restart(){clearInterval(timer);timer=setInterval(()=>go((cur+1)%list.length),2000)}
+ go(0);restart();
+})();
+
+/* ===== Pétalos morados aleatorios (imágenes) ===== */
+(function(){
+ const box=$("petals");
+ const palettes=[["#e9d5ff","#c084fc"],["#f0abfc","#a855f7"],["#ddd6fe","#8b5cf6"],["#fae8ff","#d946ef"],["#c4b5fd","#7c3aed"]];
+ const shapes=[
+  "M50 4C78 24 92 56 50 96C8 56 22 24 50 4Z",
+  "M50 6C86 18 90 62 50 94C10 62 14 18 50 6Z",
+  "M50 2C70 28 96 50 50 98C4 50 30 28 50 2Z"
+ ];
+ function petalSVG(){
+  const [c1,c2]=palettes[Math.floor(Math.random()*palettes.length)];
+  const d=shapes[Math.floor(Math.random()*shapes.length)];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="${d}" fill="url(#g)"/><path d="M50 12Q52 50 50 90" stroke="#ffffff66" stroke-width="2" fill="none"/></svg>`;
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(svg);
+ }
+ function petal(){
+  const img=document.createElement("img");
+  img.className="petal";img.alt="";
+  const withPoster=Math.random()<0.15 && typeof dramas!=="undefined";
+  let size;
+  if(withPoster){
+   img.classList.add("poster");
+   img.src=dramas[Math.floor(Math.random()*dramas.length)].poster;
+   img.onerror=()=>{img.classList.remove("poster");img.src=petalSVG()};
+   size=26+Math.random()*14;
+  }else{
+   img.src=petalSVG();
+   size=14+Math.random()*22;
+  }
+  const dur=8+Math.random()*9;
+  img.style.cssText=`left:${Math.random()*100}vw;width:${size}px;height:${size*1.25}px;`+
+   `animation-duration:${dur}s,${2+Math.random()*3}s;opacity:${.6+Math.random()*.4}`;
+  box.appendChild(img);setTimeout(()=>img.remove(),dur*1000);
+ }
+ for(let i=0;i<16;i++)setTimeout(petal,i*220);
+ setInterval(petal,500);
+})();
+
+/* ===== Registro obligatorio a los 5 segundos ===== */
+(function(){
+ setTimeout(()=>{
+  $("gate").classList.add("open");
+  document.body.style.overflow="hidden";
+  setTimeout(()=>$("gName").focus(),100);
+ },5000);
+ $("gateForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  $("gate").classList.remove("open");
+  document.body.style.overflow="";
+  toast("¡Bienvenida a SEOUL PLAY!");
+ });
+})();
+</script>
+</body>
+</html>
